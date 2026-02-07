@@ -55,22 +55,25 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="card border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
                 <div class="card-body text-white">
                     <h6 class="text-white-50 mb-2">Laki-laki</h6>
                     <h3 class="fw-bold mb-0">{{ \App\Models\Student::where('gender', 'L')->count() }}</h3>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+
+       <div class="col-md-4">
+            <div class="card border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                 <div class="card-body text-white">
                     <h6 class="text-white-50 mb-2">Perempuan</h6>
                     <h3 class="fw-bold mb-0">{{ \App\Models\Student::where('gender', 'P')->count() }}</h3>
                 </div>
             </div>
         </div>
-    </div>
+
 
     <!-- Table -->
     <div class="table-responsive">

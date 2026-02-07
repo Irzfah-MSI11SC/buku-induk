@@ -22,7 +22,7 @@
                     <label class="form-label">Semester</label>
                     <select name="semester" class="form-select">
                         <option value="">-- Semua --</option>
-                        @foreach(\App\Models\AcademicRecord::semesters() as $sem)
+                        @foreach(\App\Models\AcademicScore::semesters() as $sem)
                         <option value="{{ $sem }}" {{ request('semester') == $sem ? 'selected' : '' }}>{{ $sem }}</option>
                         @endforeach
                     </select>
@@ -37,7 +37,7 @@
                     <label class="form-label">Mata Pelajaran</label>
                     <select name="subject" class="form-select">
                         <option value="">-- Semua --</option>
-                        @foreach(\App\Models\AcademicRecord::subjects() as $subj)
+                        @foreach(\App\Models\AcademicScore::subjects() as $subj)
                         <option value="{{ $subj }}" {{ request('subject') == $subj ? 'selected' : '' }}>{{ $subj }}</option>
                         @endforeach
                     </select>
@@ -69,7 +69,7 @@
             <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                 <div class="card-body text-white">
                     <h6 class="text-white-50 mb-2">Total Data Nilai</h6>
-                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicRecord::count() }}</h3>
+                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicScore::count() }}</h3>
                 </div>
             </div>
         </div>
@@ -78,7 +78,7 @@
             <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
                 <div class="card-body text-white">
                     <h6 class="text-white-50 mb-2">Rata-rata Nilai</h6>
-                    <h3 class="fw-bold mb-0">{{ number_format(\App\Models\AcademicRecord::avg('score'), 2) }}</h3>
+                    <h3 class="fw-bold mb-0">{{ number_format(\App\Models\AcademicScore::avg('average'), 2) }}</h3>
                 </div>
             </div>
         </div>
@@ -87,7 +87,9 @@
             <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
                 <div class="card-body text-white">
                     <h6 class="text-white-50 mb-2">Grade A</h6>
-                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicRecord::where('grade', 'A')->count() }}</h3>
+                    <h3 class="fw-bold mb-0">
+    {{ \App\Models\AcademicScore::where('average', '>=', 90)->count() }}
+</h3>
                 </div>
             </div>
         </div>
@@ -96,7 +98,7 @@
             <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                 <div class="card-body text-white">
                     <h6 class="text-white-50 mb-2">Siswa Aktif</h6>
-                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicRecord::distinct('student_id')->count() }}</h3>
+                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicScore::distinct('student_id')->count() }}</h3>
                 </div>
             </div>
         </div>
@@ -119,32 +121,32 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($records as $index => $record)
+                @forelse($scores as $index => $score)
                 <tr>
-                    <td>{{ $records->firstItem() + $index }}</td>
-                    <td>{{ $record->student->nis }}</td>
-                    <td><strong>{{ $record->student->name }}</strong></td>
-                    <td>{{ $record->semester }}</td>
-                    <td>{{ $record->academic_year }}</td>
-                    <td>{{ $record->subject }}</td>
+                    <td>{{ $scores->firstItem() + $index }}</td>
+                    <td>{{ $score->student->nis }}</td>
+                    <td><strong>{{ $score->student->name }}</strong></td>
+                    <td>{{ $score->semester }}</td>
+                    <td>{{ $score->academic_year }}</td>
+                    <td>{{ $score->subject }}</td>
                     <td>
-                        @if($record->score)
-                            <strong>{{ $record->score }}</strong>
+                        @if($score->score)
+                            <strong>{{ $score->score }}</strong>
                         @else
                             <span class="text-muted">-</span>
                         @endif
                     </td>
                     <td>
-                        @if($record->grade)
+                        @if($score->grade)
                             <span class="badge 
-                                @if($record->grade == 'A') bg-success
-                                @elseif($record->grade == 'B') bg-primary
-                                @elseif($record->grade == 'C') bg-warning
-                                @elseif($record->grade == 'D') bg-danger
+                                @if($score->grade == 'A') bg-success
+                                @elseif($score->grade == 'B') bg-primary
+                                @elseif($score->grade == 'C') bg-warning
+                                @elseif($score->grade == 'D') bg-danger
                                 @else bg-secondary
                                 @endif"
                                 style="font-size: 1rem; padding: 5px 12px;">
-                                {{ $record->grade }}
+                                {{ $score->grade }}
                             </span>
                         @else
                             <span class="text-muted">-</span>
@@ -152,13 +154,13 @@
                     </td>
                     <td>
                         <div class="btn-group" role="group">
-                            <a href="{{ route('academic.show', $record) }}" class="btn btn-sm btn-info" title="Detail">
+                            <a href="{{ route('academic.show', $score) }}" class="btn btn-sm btn-info" title="Detail">
                                 <i class="bi bi-eye"></i>
                             </a>
-                            <a href="{{ route('academic.edit', $record) }}" class="btn btn-sm btn-warning" title="Edit">
+                            <a href="{{ route('academic.edit', $score) }}" class="btn btn-sm btn-warning" title="Edit">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <form action="{{ route('academic.destroy', $record) }}" method="POST" class="d-inline">
+                            <form action="{{ route('academic.destroy', $score) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus nilai ini?')" title="Hapus">
@@ -185,7 +187,7 @@
 
     <!-- Pagination -->
     <div class="mt-4">
-        {{ $records->links() }}
+        {{ $scores->links() }}
     </div>
 </div>
 @endsection

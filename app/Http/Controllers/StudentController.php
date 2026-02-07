@@ -2,6 +2,8 @@
 namespace App\Http\Controllers;
 use App\Models\Student;
 use App\Models\Guardian;
+use App\Exports\StudentsExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -156,4 +158,13 @@ class StudentController extends Controller
         $student->delete();
         return redirect()->route('students.index')->with('success', 'Data siswa berhasil dihapus!');
     }
+
+    public function exportExcel()
+{
+    return Excel::download(
+        new StudentsExport,
+        'data_siswa.xlsx'
+    );
+}
+
 }

@@ -8,10 +8,28 @@ use Illuminate\Database\Eloquent\Model;
 class Achievement extends Model
 {
     protected $fillable = [
-        'student_id', 'type', 'event', 'year', 'achievement_level'
+        'student_id',
+        'title',
+        'category',
+        'level',
+        'rank',
+        'year',
+        'certificate'
     ];
 
-    protected $casts = ['year' => 'integer'];
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
 
-    public function student() { return $this->belongsTo(Student::class); }
+    // 🔽 INI YANG KURANG 🔽
+    public static function categories()
+    {
+        return ['Akademik', 'Olahraga', 'Seni', 'Lainnya'];
+    }
+
+    public static function levels()
+    {
+        return ['Sekolah', 'Kabupaten', 'Provinsi', 'Nasional', 'Internasional'];
+    }
 }

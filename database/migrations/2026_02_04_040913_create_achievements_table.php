@@ -14,10 +14,12 @@ return new class extends Migration
         Schema::create('achievements', function (Blueprint $table) {
         $table->id();
         $table->foreignId('student_id')->constrained()->onDelete('cascade');
-        $table->string('type'); // Akademik/Non-akademik
-        $table->string('event');
-        $table->integer('year');
-        $table->string('achievement_level'); // Juara 1/2/3
+        $table->string('title'); // Nama prestasi
+        $table->string('category'); // Akademik, Olahraga, Seni
+        $table->string('level'); // Sekolah, Kabupaten, Provinsi, Nasional, Internasional
+        $table->string('rank'); // Juara 1, 2, 3, Harapan
+        $table->year('year');
+        $table->string('certificate')->nullable();
         $table->timestamps();
     });
 

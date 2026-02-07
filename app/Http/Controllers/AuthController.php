@@ -12,7 +12,7 @@ class AuthController extends Controller
         $credentials = $request->validate(['email' => 'required|email', 'password' => 'required']);
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/admin/dashboard');
+            return redirect('/dashboard');
         }
         return back()->withErrors(['email' => 'Email/password salah!']);
     }

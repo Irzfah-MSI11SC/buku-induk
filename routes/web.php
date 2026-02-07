@@ -5,7 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\GradeController;
-use App\Http\Controllers\PsController;
+use App\Http\Controllers\AcademicController;
 use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\ExtracurricularController;
 use App\Http\Controllers\ReportController;
@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('grades', GradeController::class);
     
     // Perkembangan Siswa (PS)
-    Route::resource('ps', PsController::class);
+    Route::resource('academic', AcademicController::class);
     
     // Kelola Prestasi
     Route::resource('achievements', AchievementController::class);
@@ -46,7 +46,7 @@ Route::middleware('auth')->group(function () {
     // Laporan & Cetak
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/student/{id}', [ReportController::class, 'studentReport'])->name('reports.student');
-    Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->name('reports.export.excel');
+    Route::get('/students/export/excel', [StudentController::class, 'exportExcel'])->name('students.export.excel');
     Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
     
     // Pengaturan

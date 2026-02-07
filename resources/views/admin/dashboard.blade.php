@@ -19,7 +19,7 @@
             </button>
         </div>
     </div>
-    
+
     <!-- Statistics Cards -->
     <div class="row g-4 mb-4">
         <div class="col-md-3">
@@ -39,7 +39,8 @@
         </div>
         
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="card border-0 shadow-sm h-100"
+                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
                 <div class="card-body text-white">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
@@ -53,9 +54,11 @@
                 </div>
             </div>
         </div>
+
         
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="card border-0 shadow-sm h-100"
+                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                 <div class="card-body text-white">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
@@ -69,6 +72,7 @@
                 </div>
             </div>
         </div>
+
         
         <div class="col-md-3">
             <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
@@ -102,9 +106,10 @@
                         <a href="{{ route('students.index') }}" class="btn btn-outline-primary text-start">
                             <i class="bi bi-table me-2"></i> Lihat Semua Data Siswa
                         </a>
-                        <a href="#" class="btn btn-outline-secondary text-start">
+                        <a href="{{ route('students.export.excel') }}" class="btn btn-outline-secondary text-start">
                             <i class="bi bi-download me-2"></i> Export Data ke Excel
                         </a>
+
                     </div>
                 </div>
             </div>

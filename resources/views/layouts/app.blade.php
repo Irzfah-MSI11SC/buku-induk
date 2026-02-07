@@ -256,7 +256,7 @@
                 <span>Kelola Nilai</span>
             </a>
             
-            <a class="nav-link {{ request()->routeIs('ps.*') ? 'active' : '' }}" href="{{ route('ps.index') }}">
+            <a class="nav-link {{ request()->routeIs('academic.*') ? 'active' : '' }}" href="{{ route('academic.index') }}">
                 <i class="bi bi-graph-up"></i>
                 <span>Perkembangan Siswa</span>
             </a>
