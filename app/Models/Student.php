@@ -8,10 +8,27 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     protected $fillable = [
-        'nis', 'nisn', 'name', 'nickname', 'birth_place', 'birth_date',
-        'gender', 'agama', 'child_order', 'siblings_count', 'address',
-        'live_with', 'distance_to_school', 'weight', 'height', 'blood_type',
-        'class', 'major', 'guardian_name', 'guardian_phone'  // Extended: kelas/jurusan/wali
+        'nis',
+        'nisn',
+        'name',
+        'photo', 
+        'nickname', 
+        'birth_place', 
+        'birth_date',
+        'gender', 
+        'agama', 
+        'child_order', 
+        'siblings_count', 
+        'address',
+        'live_with', 
+        'distance_to_school', 
+        'weight', 
+        'height', 
+        'blood_type',
+        'class', 
+        'major', 
+        'guardian_name', 
+        'guardian_phone'
     ];
 
     protected $casts = [

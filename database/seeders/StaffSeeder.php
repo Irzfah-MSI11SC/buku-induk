@@ -9,8 +9,6 @@ class StaffSeeder extends Seeder
     {
         $staffs = [
             ['name' => 'Staff Admin', 'email' => 'admin@bukuinduk.com', 'password' => 'admin', 'role' => 'staff'],
-            ['name' => 'Wahyu Staff', 'email' => 'wahyu@bukuinduk.com', 'password' => 'wahyu', 'role' => 'staff'],
-            ['name' => 'Siti Admin', 'email' => 'siti@bukuinduk.com', 'password' => 'siti', 'role' => 'staff'],
         ];
         
         foreach ($staffs as $s) {

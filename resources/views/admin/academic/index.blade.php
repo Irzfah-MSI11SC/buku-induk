@@ -4,190 +4,159 @@
 
 @section('content')
 <div class="content-card">
+
+    {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h2 class="fw-bold mb-1">📚 Data Nilai Akademik</h2>
-            <p class="text-muted mb-0">Manajemen catatan nilai siswa per semester</p>
+            <p class="text-muted mb-0">Rekap nilai akademik siswa per semester</p>
         </div>
         <a href="{{ route('academic.create') }}" class="btn btn-primary">
             <i class="bi bi-plus-circle me-2"></i> Tambah Nilai
         </a>
     </div>
 
-    <!-- Filter -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body">
-            <form method="GET" action="{{ route('academic.index') }}" class="row g-3">
-                <div class="col-md-2">
-                    <label class="form-label">Semester</label>
-                    <select name="semester" class="form-select">
-                        <option value="">-- Semua --</option>
-                        @foreach(\App\Models\AcademicScore::semesters() as $sem)
-                        <option value="{{ $sem }}" {{ request('semester') == $sem ? 'selected' : '' }}>{{ $sem }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                
-                <div class="col-md-2">
-                    <label class="form-label">Tahun Ajaran</label>
-                    <input type="text" name="academic_year" class="form-control" placeholder="2023/2024" value="{{ request('academic_year') }}">
-                </div>
-                
-                <div class="col-md-3">
-                    <label class="form-label">Mata Pelajaran</label>
-                    <select name="subject" class="form-select">
-                        <option value="">-- Semua --</option>
-                        @foreach(\App\Models\AcademicScore::subjects() as $subj)
-                        <option value="{{ $subj }}" {{ request('subject') == $subj ? 'selected' : '' }}>{{ $subj }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                
-                <div class="col-md-3">
-                    <label class="form-label">Cari Siswa</label>
-                    <input type="text" name="search" class="form-control" placeholder="Nama atau NIS..." value="{{ request('search') }}">
-                </div>
-                
-                <div class="col-md-2">
-                    <label class="form-label">&nbsp;</label>
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary flex-fill">
-                            <i class="bi bi-search"></i>
-                        </button>
-                        <a href="{{ route('academic.index') }}" class="btn btn-secondary">
-                            <i class="bi bi-arrow-clockwise"></i>
-                        </a>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Statistics -->
+    {{-- Statistik --}}
     <div class="row g-3 mb-4">
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                <div class="card-body text-white">
-                    <h6 class="text-white-50 mb-2">Total Data Nilai</h6>
-                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicScore::count() }}</h3>
+            <div class="card border-0 shadow-sm bg-primary text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50">Total Data</h6>
+                    <h3 class="fw-bold">{{ \App\Models\AcademicScore::count() }}</h3>
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
-                <div class="card-body text-white">
-                    <h6 class="text-white-50 mb-2">Rata-rata Nilai</h6>
-                    <h3 class="fw-bold mb-0">{{ number_format(\App\Models\AcademicScore::avg('average'), 2) }}</h3>
+            <div class="card border-0 shadow-sm bg-success text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50">Rata-rata Nilai</h6>
+                    <h3 class="fw-bold">
+                        {{ number_format(\App\Models\AcademicScore::avg('average'), 2) }}
+                    </h3>
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
-                <div class="card-body text-white">
-                    <h6 class="text-white-50 mb-2">Grade A</h6>
-                    <h3 class="fw-bold mb-0">
-    {{ \App\Models\AcademicScore::where('average', '>=', 90)->count() }}
-</h3>
+            <div class="card border-0 shadow-sm bg-warning text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50">Grade A</h6>
+                    <h3 class="fw-bold">
+                        {{ \App\Models\AcademicScore::where('average', '>=', 90)->count() }}
+                    </h3>
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                <div class="card-body text-white">
-                    <h6 class="text-white-50 mb-2">Siswa Aktif</h6>
-                    <h3 class="fw-bold mb-0">{{ \App\Models\AcademicScore::distinct('student_id')->count() }}</h3>
+            <div class="card border-0 shadow-sm bg-danger text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50">Siswa Dinilai</h6>
+                    <h3 class="fw-bold">
+                        {{ \App\Models\AcademicScore::distinct('student_id')->count('student_id') }}
+                    </h3>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Table -->
+    {{-- Table --}}
     <div class="table-responsive">
-        <table class="table table-hover">
-            <thead>
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
                 <tr>
-                    <th width="5%">No</th>
-                    <th width="12%">NIS</th>
-                    <th width="18%">Nama Siswa</th>
-                    <th width="12%">Semester</th>
-                    <th width="10%">Tahun Ajaran</th>
-                    <th width="18%">Mata Pelajaran</th>
-                    <th width="8%">Nilai</th>
-                    <th width="7%">Grade</th>
-                    <th width="10%">Aksi</th>
+                    <th>No</th>
+                    <th>NIS</th>
+                    <th>Nama</th>
+                    <th>Semester</th>
+                    <th>Tahun</th>
+                    <th>Rata-rata</th>
+                    <th>Grade</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($scores as $index => $score)
+
+            @forelse($scores as $i => $score)
                 <tr>
-                    <td>{{ $scores->firstItem() + $index }}</td>
+                    <td>{{ $scores->firstItem() + $i }}</td>
                     <td>{{ $score->student->nis }}</td>
-                    <td><strong>{{ $score->student->name }}</strong></td>
+
+                    {{-- Nama bisa klik ke detail --}}
+                    <td>
+                        <a href="{{ route('academic.show', $score->id) }}"
+                           class="fw-semibold text-decoration-none">
+                            {{ $score->student->name }}
+                        </a>
+                    </td>
+
                     <td>{{ $score->semester }}</td>
-                    <td>{{ $score->academic_year }}</td>
-                    <td>{{ $score->subject }}</td>
+                    <td>{{ $score->year }}</td>
+
                     <td>
-                        @if($score->score)
-                            <strong>{{ $score->score }}</strong>
-                        @else
-                            <span class="text-muted">-</span>
-                        @endif
+                        <strong>{{ number_format($score->average, 2) }}</strong>
                     </td>
+
+                    {{-- Grade --}}
                     <td>
-                        @if($score->grade)
-                            <span class="badge 
-                                @if($score->grade == 'A') bg-success
-                                @elseif($score->grade == 'B') bg-primary
-                                @elseif($score->grade == 'C') bg-warning
-                                @elseif($score->grade == 'D') bg-danger
-                                @else bg-secondary
-                                @endif"
-                                style="font-size: 1rem; padding: 5px 12px;">
-                                {{ $score->grade }}
-                            </span>
-                        @else
-                            <span class="text-muted">-</span>
-                        @endif
+                        @php
+                            $avg = $score->average;
+                            $grade = $avg >= 90 ? 'A' :
+                                     ($avg >= 80 ? 'B' :
+                                     ($avg >= 70 ? 'C' :
+                                     ($avg >= 60 ? 'D' : 'E')));
+                        @endphp
+
+                        <span class="badge 
+                            {{ $grade == 'A' ? 'bg-success' :
+                               ($grade == 'B' ? 'bg-primary' :
+                               ($grade == 'C' ? 'bg-warning' :
+                               ($grade == 'D' ? 'bg-danger' : 'bg-secondary'))) }}">
+                            {{ $grade }}
+                        </span>
                     </td>
+
+                    {{-- Aksi --}}
                     <td>
-                        <div class="btn-group" role="group">
-                            <a href="{{ route('academic.show', $score) }}" class="btn btn-sm btn-info" title="Detail">
+                        <div class="btn-group">
+                            <a href="{{ route('academic.show', $score->id) }}"
+                               class="btn btn-sm btn-info">
                                 <i class="bi bi-eye"></i>
                             </a>
-                            <a href="{{ route('academic.edit', $score) }}" class="btn btn-sm btn-warning" title="Edit">
+
+                            <a href="{{ route('academic.edit', $score) }}"
+                               class="btn btn-sm btn-warning">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <form action="{{ route('academic.destroy', $score) }}" method="POST" class="d-inline">
+
+                            <form action="{{ route('academic.destroy', $score) }}"
+                                  method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus nilai ini?')" title="Hapus">
+                                <button class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Hapus data ini?')">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </form>
                         </div>
                     </td>
                 </tr>
-                @empty
+            @empty
                 <tr>
-                    <td colspan="9" class="text-center py-4">
-                        <i class="bi bi-journal-text display-4 text-muted"></i>
-                        <p class="text-muted mt-2">Belum ada data nilai akademik</p>
-                        <a href="{{ route('academic.create') }}" class="btn btn-primary mt-2">
-                            <i class="bi bi-plus-circle me-2"></i> Tambah Nilai Pertama
-                        </a>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        Belum ada data nilai akademik
                     </td>
                 </tr>
-                @endforelse
+            @endforelse
+
             </tbody>
         </table>
     </div>
 
-    <!-- Pagination -->
-    <div class="mt-4">
+    <div class="mt-3">
         {{ $scores->links() }}
     </div>
+
 </div>
 @endsection

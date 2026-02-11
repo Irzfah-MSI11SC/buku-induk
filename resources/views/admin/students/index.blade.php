@@ -73,27 +73,44 @@
                 </div>
             </div>
         </div>
-
+>
 
     <!-- Table -->
     <div class="table-responsive">
         <table class="table table-hover">
             <thead>
-                <tr>
-                    <th width="5%">No</th>
-                    <th width="10%">NIS</th>
-                    <th width="10%">NISN</th>
-                    <th width="20%">Nama Lengkap</th>
-                    <th width="10%">Jenis Kelamin</th>
-                    <th width="10%">Kelas</th>
-                    <th width="10%">Tanggal Lahir</th>
-                    <th width="15%">Aksi</th>
-                </tr>
-            </thead>
+            <tr>
+                <th width="5%">No</th>
+                <th width="8%">Foto</th>
+                <th width="10%">NIS</th>
+                <th width="10%">NISN</th>
+                <th width="20%">Nama Lengkap</th>
+                <th width="10%">Jenis Kelamin</th>
+                <th width="10%">Kelas</th>
+                <th width="10%">Tanggal Lahir</th>
+                <th width="17%">Aksi</th>
+            </tr>
+        </thead>
+
             <tbody>
                 @forelse($students as $index => $student)
                 <tr>
                     <td>{{ $students->firstItem() + $index }}</td>
+                    <td class="text-center">
+                        @if($student->photo)
+                            <img src="{{ asset('storage/'.$student->photo) }}"
+                                class="rounded-circle border"
+                                width="45"
+                                height="45"
+                                style="object-fit: cover;">
+                        @else
+                            <img src="{{ asset('img/default-user.png') }}"
+                                class="rounded-circle border"
+                                width="45"
+                                height="45"
+                                style="object-fit: cover;">
+                        @endif
+                    </td>
                     <td><strong>{{ $student->nis }}</strong></td>
                     <td>{{ $student->nisn ?? '-' }}</td>
                     <td>{{ $student->name }}</td>
@@ -148,4 +165,5 @@
         {{ $students->links() }}
     </div>
 </div>
+
 @endsection

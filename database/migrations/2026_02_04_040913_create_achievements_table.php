@@ -20,6 +20,7 @@ return new class extends Migration
         $table->string('rank'); // Juara 1, 2, 3, Harapan
         $table->year('year');
         $table->string('certificate')->nullable();
+        $table->text('description')->nullable();
         $table->timestamps();
     });
 

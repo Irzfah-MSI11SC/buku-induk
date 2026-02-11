@@ -14,6 +14,11 @@ class ExtracurricularController extends Controller
         return view('admin.extracurricular.index', compact('activities'));
     }
 
+    public function show(Extracurricular $extracurricular)
+    {
+        return view('admin.extracurricular.show', compact('extracurricular'));
+    }
+
     public function create()
     {
         $students = Student::orderBy('name')->get();
@@ -59,7 +64,6 @@ class ExtracurricularController extends Controller
     public function destroy(Extracurricular $extracurricular)
     {
         $extracurricular->delete();
-
         return back()->with('success', 'Data berhasil dihapus');
     }
 }

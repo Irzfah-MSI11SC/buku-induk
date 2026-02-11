@@ -26,14 +26,25 @@
                 <div class="card-body text-center">
                     <!-- Avatar -->
                     <div class="mb-3">
-                        <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center" 
-                             style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 4rem;">
-                            @if($student->gender == 'L')
-                                <i class="bi bi-person"></i>
-                            @else
-                                <i class="bi bi-person-dress"></i>
-                            @endif
-                        </div>
+                        <div class="mb-3">
+                        @if($student->photo)
+                            <img src="{{ Storage::url($student->photo) }}"
+                                class="rounded-circle shadow"
+                                width="150"
+                                height="150"
+                                style="object-fit: cover;"
+                                alt="Foto {{ $student->name }}">
+                        @else
+                            <img src="{{ asset('img/default-user.png') }}"
+                                class="rounded-circle shadow"
+                                width="150"
+                                height="150"
+                                style="object-fit: cover;"
+                                alt="Foto default">
+                        @endif
+                    </div>
+                    
+
                     </div>
                     
                     <h4 class="fw-bold mb-1">{{ $student->name }}</h4>
@@ -255,7 +266,7 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    @if($student->grades->count() > 0)
+                     @if($student->grades && $student->grades->count() > 0)
                         <div class="table-responsive">
                             <table class="table table-sm table-hover">
                                 <thead>

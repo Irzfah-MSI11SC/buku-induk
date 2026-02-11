@@ -13,6 +13,7 @@ return new class extends Migration {
             $table->string('nis')->unique(); // Nomor Induk Siswa
             $table->string('nisn')->unique()->nullable(); // NIS Nasional
             $table->string('name');
+            $table->string('photo')->nullable();
             $table->string('class')->nullable(); // Kelas (X dkv 1)
             $table->string('major')->nullable(); // Jurusan
             $table->string('guardian_name')->nullable(); // Wali murid
@@ -37,6 +38,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::dropIfExists('students');
+         $table->dropColumn('photo');
     }
     
 };

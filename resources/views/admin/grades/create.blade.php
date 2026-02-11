@@ -36,12 +36,24 @@
 
             <!-- Mata Pelajaran -->
             <div class="col-md-6">
-                <label class="form-label">Mata Pelajaran <span class="text-danger">*</span></label>
-                <input type="text" name="mata_pelajaran" class="form-control @error('mata_pelajaran') is-invalid @enderror" value="{{ old('mata_pelajaran') }}" placeholder="Contoh: Matematika" required>
-                @error('mata_pelajaran')
+            <label class="form-label">Mata Pelajaran <span class="text-danger">*</span></label>
+            <select name="mata_pelajaran" class="form-select @error('mata_pelajaran') is-invalid @enderror" required>
+                <option value="">-- Pilih Mata Pelajaran --</option>
+                <option value="Matematika" {{ old('mata_pelajaran') == 'Matematika' ? 'selected' : '' }}>Matematika</option>
+                <option value="Bahasa Indonesia" {{ old('mata_pelajaran') == 'Bahasa Indonesia' ? 'selected' : '' }}>Bahasa Indonesia</option>
+                <option value="Bahasa Inggris" {{ old('mata_pelajaran') == 'Bahasa Inggris' ? 'selected' : '' }}>Bahasa Inggris</option>
+                <option value="IPA" {{ old('mata_pelajaran') == 'IPA' ? 'selected' : '' }}>IPA</option>
+                <option value="IPS" {{ old('mata_pelajaran') == 'IPS' ? 'selected' : '' }}>IPS</option>
+                <option value="PKN" {{ old('mata_pelajaran') == 'PKN' ? 'selected' : '' }}>PKN</option>
+                <option value="PJOK" {{ old('mata_pelajaran') == 'PJOK' ? 'selected' : '' }}>PJOK</option>
+                <option value="Informatika" {{ old('mata_pelajaran') == 'Informatika' ? 'selected' : '' }}>Informatika</option>
+            </select>
+
+            @error('mata_pelajaran')
                 <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+            @enderror
+        </div>
+
 
             <!-- Semester -->
             <div class="col-md-4">

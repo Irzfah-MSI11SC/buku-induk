@@ -30,9 +30,11 @@ Route::middleware('auth')->group(function () {
     
     // Data Siswa
     Route::resource('students', StudentController::class);
+    Route::get('/students/export/excel', [StudentController::class, 'exportExcel'])->name('students.export.excel');
     
     // Kelola Nilai
     Route::resource('grades', GradeController::class);
+
     
     // Perkembangan Siswa (PS)
     Route::resource('academic', AcademicController::class);
@@ -45,11 +47,24 @@ Route::middleware('auth')->group(function () {
     
     // Laporan & Cetak
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/students', [ReportController::class, 'index'])->name('reports.students');
+    Route::get('/reports/achievements', [ReportController::class, 'achievements'])->name('reports.achievements');
     Route::get('/reports/student/{id}', [ReportController::class, 'studentReport'])->name('reports.student');
-    Route::get('/students/export/excel', [StudentController::class, 'exportExcel'])->name('students.export.excel');
     Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
     
     // Pengaturan
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::middleware(['auth:staff']);
+
+    Route::get('/settings', [SettingController::class, 'index'])
+        ->name('settings.index');
+
+    Route::put('/settings/appearance', [SettingController::class, 'updateAppearance'])
+        ->name('settings.appearance');
+
+    Route::put('/settings/school', [SettingController::class, 'updateSchool'])
+        ->name('settings.school');
+
 });
+

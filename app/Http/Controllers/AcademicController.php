@@ -29,11 +29,21 @@ class AcademicController extends Controller
             'student_id'        => 'required|exists:students,id',
             'semester'          => 'required',
             'year'              => 'required|integer',
-            'subjects_scores'   => 'required|array',
+            'subjects_scores'   => 'required|array|min:1',
             'subjects_scores.*' => 'nullable|numeric|min:0|max:100',
         ]);
 
-        $scores = array_filter($request->subjects_scores, fn($v) => $v !== null);
+        $scores = array_filter(
+            $request->subjects_scores,
+            fn ($v) => $v !== null && $v !== ''
+        );
+
+        if (count($scores) === 0) {
+            return back()
+                ->withErrors(['subjects_scores' => 'Minimal isi 1 mata pelajaran'])
+                ->withInput();
+        }
+
 
         $average = count($scores)
             ? array_sum($scores) / count($scores)
@@ -94,4 +104,12 @@ class AcademicController extends Controller
         $academic->delete();
         return back()->with('success', 'Nilai akademik dihapus');
     }
+
+    public function show(AcademicScore $academic)
+    {
+        $academic->load('student');
+
+        return view('admin.academic.show', compact('academic'));
+    }
+
 }

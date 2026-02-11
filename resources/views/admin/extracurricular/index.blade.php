@@ -102,17 +102,32 @@
                     </td>
                     <td>
                         <div class="btn-group">
-                            <a href="#" class="btn btn-sm btn-info">
-                                <i class="bi bi-eye"></i>
-                            </a>
-                            <a href="#" class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <button class="btn btn-sm btn-danger"
-                                onclick="return confirm('Hapus data ini?')">
+                        {{-- DETAIL --}}
+                        <a href="{{ route('extracurricular.show', $act) }}"
+                        class="btn btn-sm btn-info"
+                        title="Detail">
+                            <i class="bi bi-eye"></i>
+                        </a>
+
+                        {{-- EDIT --}}
+                        <a href="{{ route('extracurricular.edit', $act) }}"
+                        class="btn btn-sm btn-warning"
+                        title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+                        {{-- DELETE --}}
+                        <form action="{{ route('extracurricular.destroy', $act) }}"
+                            method="POST"
+                            onsubmit="return confirm('Hapus data ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-sm btn-danger" title="Hapus">
                                 <i class="bi bi-trash"></i>
                             </button>
-                        </div>
+                        </form>
+                    </div>
+
                     </td>
                 </tr>
                 @empty

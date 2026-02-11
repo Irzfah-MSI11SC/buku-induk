@@ -128,16 +128,6 @@
                 <small class="text-muted">Format yang diizinkan: PDF, JPG, PNG. Maksimal 2MB</small>
             </div>
 
-            <!-- Deskripsi -->
-            <div class="col-md-12">
-                <label class="form-label">Deskripsi / Catatan</label>
-                <textarea name="description" rows="4" class="form-control @error('description') is-invalid @enderror" placeholder="Deskripsi pencapaian, konteks lomba, atau catatan penting lainnya...">{{ old('description') }}</textarea>
-                @error('description')
-                <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-        </div>
-
         <!-- Submit Buttons -->
         <div class="mt-4 pt-3 border-top">
             <button type="submit" class="btn btn-primary btn-lg">

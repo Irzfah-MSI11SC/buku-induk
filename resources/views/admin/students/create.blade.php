@@ -14,7 +14,7 @@
         </a>
     </div>
 
-    <form action="{{ route('students.store') }}" method="POST">
+    <form action="{{ route('students.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         
         <!-- Section 1: Biodata Siswa -->
@@ -118,6 +118,28 @@
                         <textarea name="address" rows="3" class="form-control @error('address') is-invalid @enderror" placeholder="Jl. Raya Bandung No. 123">{{ old('address') }}</textarea>
                         @error('address')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
+
+                     <div class="col-md-12 text-center">
+                    {{-- Preview Foto --}}
+                    <img id="preview-photo"
+                        src="{{ asset('img/default-user.png') }}"
+                        class="rounded-circle border mb-3"
+                        width="150"
+                        height="150"
+                        style="object-fit: cover;">
+
+
+                    <label class="form-label d-block">Foto Siswa</label>
+                    <input type="file"
+                        name="photo"
+                        class="form-control @error('photo') is-invalid @enderror"
+                        accept="image/*"
+                        onchange="previewImage(event)">
+                    @error('photo')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 </div>
             </div>
         </div>
@@ -218,4 +240,23 @@
         </div>
     </form>
 </div>
+@push('scripts')
+    <script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById('preview-photo');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    </script>
+@endpush
+
 @endsection
